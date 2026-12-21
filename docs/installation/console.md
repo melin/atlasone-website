@@ -25,8 +25,26 @@ mkdir /opt/atlasone-console
 tar -xzf atlasone-1.0.0.tar.gz --strip-components=1 -C /opt/atlasone-console
 test -x /opt/atlasone-console/bin/server.sh
 test -f /opt/atlasone-console/lib/atlasone.jar
+```
+
+### 自动生成密钥（1.0.0 候选包）
+
+仅当发行包包含此命令且使用新建空库时执行。需要 Python 3.6 或以上版本。按提示输入 JDBC URL、数据库账号、数据库密码和至少 12 个字符的初始管理员密码。命令不会检查库是否为空。
+
+```bash
+/opt/atlasone-console/bin/init-console --new-install
+stat -c '%a' /etc/atlasone/console.env
+```
+
+预期权限为 `600`。程序独立生成签名密钥和加密主密钥，已有文件时拒绝覆盖。多控制面只初始化一次，安全分发相同配置。首次改密后移除初始管理员密码行。升级时沿用原文件，丢失时从备份恢复，禁止重新生成。文件由 systemd 加载，请勿用 shell 直接执行。
+
+### 手工配置
+
+旧包或已有外部密钥时可手工配置。只在文件不存在时创建。
+
+```bash
 install -d -m 0700 /etc/atlasone
-install -m 0600 /dev/null /etc/atlasone/console.env
+(umask 077; set -C; : > /etc/atlasone/console.env)
 ```
 
 用本机编辑器将以下变量按每行 `名称=值` 写入 `/etc/atlasone/console.env`，不加 `export`。替换示例域名和库名，不要把密钥写进命令历史。
