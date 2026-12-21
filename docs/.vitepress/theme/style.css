@@ -19,3 +19,10 @@
 .manual-note { margin: 0 0 20px; padding: 9px 14px; border-radius: 6px; font-size: 14px; line-height: 1.6; color: var(--vp-c-brand-1); background: var(--vp-c-brand-soft); }
 .manual-note.main { background: var(--vp-c-warning-soft); color: var(--vp-c-warning-1); }
 .VPHome .manual-note { margin: 12px auto; max-width: 1152px; }
+
+/* 六个栏目加版本选择器在平板宽度使用折叠菜单。 */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .VPNav .VPNavBarMenu.menu { display: none; }
+  .VPNav .VPNavBarHamburger.hamburger { display: flex; }
+  .VPNav .VPNavScreen { display: block; }
+}
