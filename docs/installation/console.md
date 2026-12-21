@@ -8,14 +8,26 @@
 
 ## 获取分发包
 
-已有 `atlasone-1.0.0.tar.gz` 可直接解压。自行构建时，在产品源码根目录准备 JDK 17、Maven、Go 1.22 和 Node.js 22.12 或更高的 22.x 版本，执行以下命令。
+在 [GitHub Release](https://github.com/melin/AtlasOne/releases/tag/v1.0.0-rc.1) 下载以下五个文件。产品仓库为私有仓库，需要登录有读取权限的 GitHub 账号。版本说明包含完整功能清单。
+
+- `atlasone-1.0.0-rc.1.tar.gz`
+- `atlasone-1.0.0-rc.1-mysql.sql`
+- `atlasone-1.0.0-rc.1-postgresql.sql`
+- `SHA256SUMS` 和 `RELEASE-NOTES.md`
+
+在下载目录执行 `sha256sum -c SHA256SUMS`，四项全部通过后继续。内置 Agent 为 1.18.212，组件制品需另备。
+
+## 初始化数据库
+
+推荐让控制面首次启动时自动初始化空库。若需提前建表，在全新空库中仅执行下面对应数据库的一条命令。使用部署账号，确保有建表权限。导入失败请换新空库重试。
 
 ```bash
-npm --prefix frontend ci
-mvn -f backend/pom.xml -Prelease clean package
+mysql --default-character-set=utf8mb4 -u atlasone -p atlasone < atlasone-1.0.0-rc.1-mysql.sql
+# PostgreSQL 请使用已更新的 16 版客户端
+psql -X -v ON_ERROR_STOP=1 -U atlasone -d atlasone -f atlasone-1.0.0-rc.1-postgresql.sql
 ```
 
-将 `backend/target/atlasone-1.0.0.tar.gz` 复制到控制面主机。构建时保留内置 Agent，目标主机无需安装前端构建工具。
+脚本包含 66 张表、初始数据和 104 条 Flyway 记录。保留迁移历史，按下一节设置初始管理员密码。预建表模式只可使用刚导入本版脚本、尚未启动过的专用库。
 
 ## 解压并准备配置
 
@@ -26,14 +38,14 @@ set -eu
 test ! -e /opt/atlasone-console
 test ! -e /etc/atlasone/console.env
 mkdir /opt/atlasone-console
-tar -xzf atlasone-1.0.0.tar.gz --strip-components=1 -C /opt/atlasone-console
+tar -xzf atlasone-1.0.0-rc.1.tar.gz --strip-components=1 -C /opt/atlasone-console
 test -x /opt/atlasone-console/bin/server.sh
 test -f /opt/atlasone-console/lib/atlasone.jar
 ```
 
 ### 自动生成密钥（1.0.0 候选包）
 
-仅当发行包包含此命令且使用新建空库时执行。需要 Python 3.6 或以上版本。按提示输入 JDBC URL、数据库账号、数据库密码和至少 12 个字符的初始管理员密码。命令不会检查库是否为空。
+仅当发行包包含此命令且使用新建空库或上述刚完成预建表的库时执行。需要 Python 3.6 或以上版本。按提示输入 JDBC URL、数据库账号、数据库密码和至少 12 个字符的初始管理员密码。命令不会检查库是否为空。
 
 ```bash
 /opt/atlasone-console/bin/init-console --new-install
