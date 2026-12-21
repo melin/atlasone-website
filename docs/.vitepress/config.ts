@@ -2,12 +2,12 @@ import { defineConfig } from 'vitepress'
 import { tokenize } from './search'
 
 import manifest from '../../versions.json'
-const id = process.env.MANUAL_VERSION || '1.0'
+const id = process.env.MANUAL_VERSION || 'main'
 const current = manifest.versions.find(v => v.id === id)!
 const root = manifest.base
 const sections = [
   { text: '快速入门', items: [
-    { text: '预览版说明', link: '/guide/preview' },
+    { text: '开发版说明', link: '/guide/preview' },
     { text: '认识 AtlasOne', link: '/guide/overview' },
     { text: '创建首个集群', link: '/guide/first-cluster' },
     { text: '首次巡检', link: '/guide/start' }

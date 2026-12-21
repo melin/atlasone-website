@@ -2,7 +2,7 @@
 layout: home
 hero:
   name: AtlasOne
-  text: 1.0.0-rc.1 中文产品手册预览版
+  text: 1.1.0 开发版手册
   tagline: 核对组件版本与环境要求，部署首个 Hadoop 集群，巡检主机并追踪 YARN 应用。
   image:
     src: /cluster.svg
@@ -15,7 +15,7 @@ hero:
       text: 安装控制面
       link: /installation/console
     - theme: alt
-      text: 预览版说明
+      text: 开发版说明
       link: /guide/preview
 features:
   - title: 查看主机资源
