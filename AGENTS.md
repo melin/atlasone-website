@@ -9,4 +9,4 @@
 ## 多版本手册
 
 - 网站 main 跟随产品 main，面向 /main/。branch-X.Y 跟随对应产品维护分支，面向 /X.Y/。补丁共用手册。共用主题变更同步到各活动分支，业务示例按各自产品版本复核。
-- main 维护 versions.json 和发布脚本。仅从干净的 main 组装完整站点，按 README 验证多版本及旧链接后推送 gh-pages。不要把单版 dist 覆盖到站点根目录。
+- main 维护 versions.json 和发布脚本。仅从干净的 main 组装完整站点，由 GitHub Actions 验证多版本及旧链接后部署 Pages 并同步 gh-pages 快照。不要把单版 dist 覆盖到站点根目录。
