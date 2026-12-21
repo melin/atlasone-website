@@ -1,5 +1,6 @@
 #!/bin/sh
 set -eu
+python3 -B scripts/test_archive.py
 python3 scripts/check.py
 python3 - <<'PY'
 from functools import partial

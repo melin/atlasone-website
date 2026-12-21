@@ -56,7 +56,7 @@ try {
   for (const v of versions) if (!existsSync(join(site,v.id,'index.html'))) throw Error(v.id)
   const primary = join(site,defaultVersion)
   const previous = git('ls-tree','-r','--name-only','origin/gh-pages').split('\n')
-    .filter(p => p.endsWith('.html') && p !== '404.html' && !versions.some(v=>p.startsWith(v.id+'/')))
+    .filter(p => p.endsWith('.html') && p !== '404.html' && !p.startsWith('archive/') && !versions.some(v=>p.startsWith(v.id+'/')))
   for (const page of new Set([...previous,...JSON.parse(readFileSync(join(primary,'pages.json')))])) {
     const target = base + defaultVersion + '/' + (page === 'index.html' || !existsSync(join(primary,page)) ? '' : page)
     write(join(site,page), '<!doctype html><meta charset="utf-8"><title>AtlasOne</title><script>location.replace(' +
@@ -69,5 +69,6 @@ try {
   write(join(site,'.nojekyll'),'')
   rmSync(output,{recursive:true,force:true})
   cpSync(site,output,{recursive:true})
+  run('python3', ['scripts/archive.py'], {stdio:'inherit'})
   console.log(output)
 } finally { rmSync(tmp,{recursive:true,force:true}) }

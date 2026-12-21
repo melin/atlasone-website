@@ -34,12 +34,13 @@ class Page(HTMLParser):
                 target /= 'index.html'
             links.append((page, target, unquote(url.fragment)))
 
-for version in manifest['versions']:
+snapshots = json.loads((base/'archive/index.json').read_text())
+for version in manifest['versions'] + [{'id':'archive/' + v} for v in snapshots] + [{'id':'archive'}]:
     root = base / version['id']
-    for page in root.rglob('*.html'):
+    for page in (root.glob('*.html') if version['id']=='archive' else root.rglob('*.html')):
         anchors[page] = set()
         Page().feed(page.read_text())
-    print(version['id'], len(list(root.rglob('*.html'))), 'HTML files')
+    print(version['id'], sum(p.parent == root if root.name == 'archive' else root in p.parents for p in anchors), 'HTML files')
 for page, target, fragment in links:
     if not target.is_file() or not target.resolve().is_relative_to(base.resolve()):
         errors.add(f'{page}: broken target {target}')

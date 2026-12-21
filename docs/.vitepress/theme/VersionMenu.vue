@@ -6,6 +6,10 @@ async function change(event: Event) {
   const { root, current } = theme.value.manual
   const target = input.value
   input.value = current.id
+  if (target === 'archive') {
+    location.assign(root + 'archive/')
+    return
+  }
   const page = location.pathname.slice((root + current.id + '/').length)
   const path = page.endsWith('/') ? page + 'index.html' : page
   const home = root + target + '/'
@@ -24,6 +28,7 @@ async function change(event: Event) {
   <label class="manual-select">
     <select aria-label="切换文档版本" :value="theme.manual.current.id" @change="change">
       <option v-for="v in theme.manual.versions" :key="v.id" :value="v.id">{{ v.label }}</option>
+      <option value="archive">历史手册</option>
     </select>
   </label>
 </template>

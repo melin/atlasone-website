@@ -60,6 +60,22 @@ try {
     console.log(id, 'Chinese search and isolation OK')
   }
   await open('main/guide/overview.html')
+  await menu.selectOption('archive')
+  await p.waitForURL(root + 'archive/')
+  await p.getByRole('heading', { name: '历史手册' }).waitFor()
+  for (const version of Object.keys(await (await p.request.get(root + 'archive/index.json')).json())) {
+    const prefix = 'archive/' + version + '/'
+    await open(prefix)
+    assert.equal(await menu.inputValue(), prefix.slice(0, -1))
+    await p.locator('.DocSearch-Button').first().click()
+    await p.locator('#localsearch-input').fill('集群')
+    const matches = p.locator('.VPLocalSearchBox a[href]')
+    await matches.first().waitFor()
+    assert((await matches.evaluateAll(xs => xs.map(x => x.href))).every(link => link.startsWith(root + prefix)))
+    await p.keyboard.press('Escape')
+    await open(prefix + 'installation/console.html')
+  }
+  await open('main/guide/overview.html')
   await p.route('**/1.0/pages.json', r => r.fulfill({ json: [] }))
   await menu.selectOption('1.0')
   await p.waitForURL(root + '1.0/')
