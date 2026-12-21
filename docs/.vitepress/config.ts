@@ -3,6 +3,7 @@ import { tokenize } from './search'
 
 const sections = [
   { text: '快速入门', items: [
+    { text: '预览版说明', link: '/guide/preview' },
     { text: '认识 AtlasOne', link: '/guide/overview' },
     { text: '创建首个集群', link: '/guide/first-cluster' },
     { text: '首次巡检', link: '/guide/start' }
@@ -42,10 +43,11 @@ const sections = [
 
 export default defineConfig({
   lang: 'zh-CN',
-  title: 'AtlasOne',
+  title: 'AtlasOne 1.0.0 中文产品手册预览版',
   description: 'AtlasOne 中文产品手册，了解集群、配置和日常运维。',
   head: [['link', { rel: 'icon', href: '/mark.svg' }]],
   themeConfig: {
+    siteTitle: 'AtlasOne',
     logo: '/mark.svg',
     nav: sections.map(s => ({text: s.text, link: s.items[0].link,
       activeMatch: '^/' + s.items[0].link.split('/')[1] + '/'})),
@@ -55,7 +57,7 @@ export default defineConfig({
     sidebarMenuLabel: '菜单', returnToTopLabel: '返回顶部',
     darkModeSwitchLabel: '外观', lightModeSwitchTitle: '切换到浅色模式',
     darkModeSwitchTitle: '切换到深色模式',
-    footer: { message: 'AtlasOne 中文产品手册 · 预览版' },
+    footer: { message: 'AtlasOne 1.0.0 中文产品手册 · 预览版' },
     search: { provider: 'local', options: {
       miniSearch: { options: { tokenize }, searchOptions: { combineWith: 'AND', fuzzy: false } },
       translations: {

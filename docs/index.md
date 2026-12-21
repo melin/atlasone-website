@@ -2,7 +2,7 @@
 layout: home
 hero:
   name: AtlasOne
-  text: 集群管理与运维手册
+  text: 1.0.0 中文产品手册预览版
   tagline: 核对组件版本与环境要求，部署首个 Hadoop 集群，巡检主机并追踪 YARN 应用。
   image:
     src: /cluster.svg
@@ -14,6 +14,9 @@ hero:
     - theme: alt
       text: 安装控制面
       link: /installation/console
+    - theme: alt
+      text: 预览版说明
+      link: /guide/preview
 features:
   - title: 查看主机资源
     details: 找到角色所在的主机，区分系统可用内存与实例配置预算。
