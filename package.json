@@ -6,7 +6,12 @@
     "dev": "vitepress dev docs",
     "build": "vitepress build docs",
     "build:versions": "node scripts/versions.mjs",
-    "preview": "vitepress preview docs"
+    "preview": "vitepress preview docs",
+    "test": "sh scripts/test.sh"
   },
-  "devDependencies": { "vitepress": "1.6.4", "vue": "^3.5.0" }
+  "devDependencies": {
+    "playwright-core": "1.56.1",
+    "vitepress": "1.6.4",
+    "vue": "^3.5.0"
+  }
 }
