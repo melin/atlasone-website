@@ -3,17 +3,17 @@ layout: home
 hero:
   name: AtlasOne
   text: 集群管理与运维手册
-  tagline: 从第一次巡检开始，了解主机与角色的关系，核对配置是否生效，追踪 YARN 应用和运维任务。
+  tagline: 核对组件版本与环境要求，部署首个 Hadoop 集群，巡检主机并追踪 YARN 应用。
   image:
     src: /cluster.svg
     alt: 连接多个工作节点的集群
   actions:
     - theme: brand
       text: 快速入门
-      link: /guide/start
+      link: /guide/first-cluster
     - theme: alt
-      text: 了解 AtlasOne
-      link: /guide/overview
+      text: 安装控制面
+      link: /installation/console
 features:
   - title: 查看主机资源
     details: 找到角色所在的主机，区分系统可用内存与实例配置预算。

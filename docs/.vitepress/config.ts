@@ -4,7 +4,15 @@ import { tokenize } from './search'
 const sections = [
   { text: '快速入门', items: [
     { text: '认识 AtlasOne', link: '/guide/overview' },
+    { text: '创建首个集群', link: '/guide/first-cluster' },
     { text: '首次巡检', link: '/guide/start' }
+  ] },
+  { text: '版本矩阵', items: [
+    { text: '组件版本兼容矩阵', link: '/reference/compatibility' }
+  ] },
+  { text: '安装部署', items: [
+    { text: '环境要求', link: '/installation/requirements' },
+    { text: '安装控制面', link: '/installation/console' }
   ] },
   { text: '集群管理', items: [
     { text: '主机与角色', link: '/cluster/hosts' },

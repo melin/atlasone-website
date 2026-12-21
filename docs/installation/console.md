@@ -1,0 +1,58 @@
+# 安装控制面
+
+先核对[环境要求](./requirements)。以下步骤适用于全新安装 AtlasOne 1.0.0。升级前先备份数据库、密钥、配置和数据目录，保留原有连接信息与密钥。已有安装不要执行下方的新建步骤。
+
+## 获取分发包
+
+已有 `atlasone-1.0.0.tar.gz` 可直接解压。自行构建时，在产品源码根目录准备 JDK 17、Maven、Go 1.22 和 Node.js 22.12 或更高的 22.x 版本，执行以下命令。
+
+```bash
+npm --prefix frontend ci
+mvn -f backend/pom.xml -Prelease clean package
+```
+
+将 `backend/target/atlasone-1.0.0.tar.gz` 复制到控制面主机。构建时保留内置 Agent，目标主机无需安装前端构建工具。
+
+## 解压并准备配置
+
+在分发包所在目录以管理员权限运行。以下脚本在安装目录或配置文件已存在时退出。
+
+```bash
+set -eu
+test ! -e /opt/atlasone-console
+test ! -e /etc/atlasone/console.env
+mkdir /opt/atlasone-console
+tar -xzf atlasone-1.0.0.tar.gz --strip-components=1 -C /opt/atlasone-console
+test -x /opt/atlasone-console/bin/server.sh
+test -f /opt/atlasone-console/lib/atlasone.jar
+install -d -m 0700 /etc/atlasone
+install -m 0600 /dev/null /etc/atlasone/console.env
+```
+
+用本机编辑器将以下变量按每行 `名称=值` 写入 `/etc/atlasone/console.env`，不加 `export`。替换示例域名和库名，不要把密钥写进命令历史。
+
+| 变量 | 填写要求 |
+| --- | --- |
+| `ATLASONE_DB_URL` | MySQL 用 `jdbc:mysql://db.example.com:3306/atlasone`，PostgreSQL 用 `jdbc:postgresql://db.example.com:5432/atlasone` |
+| `ATLASONE_DB_DRIVER` | 默认 MySQL。PostgreSQL 必填 `org.postgresql.Driver` |
+| `ATLASONE_DB_USER`、`ATLASONE_DB_PASSWORD` | 分两行填写数据库账号和密码 |
+| `ATLASONE_AUTH_SECRET` | 至少 32 个随机字符，用于会话签名 |
+| `ATLASONE_CRYPTO_KEY` | 独立生成的长随机密钥，妥善备份。丢失会影响已保存凭据的解密 |
+| `ATLASONE_ADMIN_PASSWORD` | 初始管理员密码，至少 12 个字符。已有管理员修改密码后，调整此项不能重置密码 |
+| `ATLASONE_AGENT_PUBLIC_HOST` | 多网卡或 NAT 时填写受管主机能访问的控制面主机名或 IP |
+
+## 启动并验证
+
+```bash
+cd /opt/atlasone-console
+install -m 0644 systemd/atlasone.service /etc/systemd/system/atlasone.service
+systemctl daemon-reload
+systemctl start atlasone
+systemctl status atlasone
+```
+
+首次启动等待 Flyway 迁移完成，再运行 `curl -fsS http://127.0.0.1:8090/api/ping`。收到成功响应后，在管理网络打开 `http://控制面主机:8090`，使用 `admin` 和初始密码登录，进入[创建首个集群](../guide/first-cluster)。
+
+- 启动失败时用 `journalctl -u atlasone -f` 查看日志。依次检查 Java 路径、环境变量、数据库驱动及迁移权限。修正后用 `systemctl restart atlasone` 重试，避免删除迁移记录。
+- 需要开机启动时执行 `systemctl enable atlasone`。停止服务用 `systemctl stop atlasone`。
+- 前台调试时先停止 systemd 服务，在当前会话安全导出上述变量，再从安装目录运行 `bin/server.sh`。脚本启用 prod 配置，前台模式需自行加载变量。
