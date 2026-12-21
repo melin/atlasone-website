@@ -31,7 +31,12 @@ const sections = [
   ] },
   { text: '运维指南', items: [
     { text: 'YARN 队列与应用', link: '/operations/yarn' },
-    { text: '任务与故障定位', link: '/operations/tasks' }
+    { text: '任务与故障定位', link: '/operations/tasks' },
+    { text: '监控告警', link: '/operations/monitoring' },
+    { text: '故障排查', link: '/operations/troubleshooting' },
+    { text: 'Agent 管理', link: '/operations/agent' },
+    { text: '备份与恢复', link: '/operations/backup' },
+    { text: '控制面与 Agent 版本升级', link: '/operations/upgrade' }
   ] }
 ]
 
