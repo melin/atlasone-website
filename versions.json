@@ -1,0 +1,8 @@
+{
+  "base": "/atlasone-website/",
+  "defaultVersion": "1.0",
+  "versions": [
+    {"id":"1.0", "branch":"branch-1.0", "label":"1.0 候选版", "notice":"仅适用于 1.0 系列全新安装。"},
+    {"id":"main", "branch":"main", "label":"main 开发版", "notice":"面向 1.1.0 开发分支，功能和操作步骤可能变化。部署候选版请切换至 1.0。"}
+  ]
+}

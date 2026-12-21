@@ -16,3 +16,6 @@
 @media (max-width: 959px) {
   .VPHome .VPHero .image-src { max-width: 310px; max-height: 190px; }
 }
+.manual-note { margin: 0 0 20px; padding: 9px 14px; border-radius: 6px; font-size: 14px; line-height: 1.6; color: var(--vp-c-brand-1); background: var(--vp-c-brand-soft); }
+.manual-note.main { background: var(--vp-c-warning-soft); color: var(--vp-c-warning-1); }
+.VPHome .manual-note { margin: 12px auto; max-width: 1152px; }
