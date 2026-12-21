@@ -1,6 +1,6 @@
 # AtlasOne 1.0.0 中文产品手册预览版说明
 
-本手册适用于 AtlasOne 控制面 **1.0.0**，以产品提交 `dcbef5da` 为基准。该提交声明的内置 Agent 版本为 `1.18.212`。预览版是手册的发布状态，现场版本与运行状态请分别核对。
+本手册适用于 AtlasOne 控制面 **1.0.0**，以产品提交 `954b7bb6` 为基准。该提交声明的内置 Agent 版本为 `1.18.212`。预览版是手册的发布状态，现场版本与运行状态请分别核对。
 
 ## 使用前核对版本
 
@@ -14,6 +14,7 @@
 | --- | --- |
 | 从零搭建 | [环境要求](../installation/requirements) → [安装控制面](../installation/console) → [创建首个集群](./first-cluster) |
 | 已有集群新增组件 | [添加与部署服务](../cluster/services) → [配置继承与生效](../cluster/config) → [任务与故障定位](../operations/tasks) |
+| 修改平台名称或升级策略 | [系统配置](../operations/system-settings) |
 | 值班接到告警 | [监控告警](../operations/monitoring) → [故障排查](../operations/troubleshooting) → [首次巡检](./start) |
 | 准备维护窗口 | [备份与恢复](../operations/backup) → [版本升级](../operations/upgrade) → [Agent 管理](../operations/agent) |
 
