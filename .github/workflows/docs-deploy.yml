@@ -1,0 +1,93 @@
+name: Publish manuals
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: [Manual checks]
+    types: [completed]
+    branches: ['branch-*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 全量用 all，单版用 main 或 1.0
+        default: all
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: manual-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+       (github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.head_repository.full_name == github.repository &&
+        github.event.workflow_run.conclusion == 'success'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: 组装各版本
+        env:
+          VERSION: ${{ inputs.version || 'auto' }}
+        run: node scripts/release.mjs
+      - run: npm test
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site/atlasone-website
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v4
+
+  mirror:
+    needs: deploy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: mirror
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: bundle
+      - name: 保存已发布的静态快照供单版本构建复用
+        run: |
+          mkdir public
+          tar -xf bundle/artifact.tar -C public
+          test -f public/versions.json
+          rsync -a --delete --exclude=.git --exclude=CNAME public/ mirror/
+          cd mirror
+          touch .nojekyll
+          git add -A
+          git diff --cached --quiet && exit 0
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "发布手册快照 #$GITHUB_RUN_NUMBER" -m "FRS: N/A 网站静态资源"
+          git push origin HEAD:gh-pages

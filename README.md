@@ -2,7 +2,7 @@
 
 使用 VitePress 构建。推荐 Node.js 22 和 npm。首次运行执行 `npm ci`，再用 `npm run dev` 启动开发服务器。
 
-执行 `npm run build` 生成静态站点，`npm run preview` 本地预览。部署时将 `docs/.vitepress/dist/` 内容放到站点根路径，通过 HTTP 服务访问。全文搜索索引随站点生成，不依赖外部搜索服务。
+执行 `npm run build` 生成静态站点，`npm run preview` 本地预览。单版本预览不可直接发布。全文搜索索引随站点生成，不依赖外部搜索服务。
 
 [首页](docs/index.md) · [导航和侧边栏](docs/.vitepress/config.ts) · [跨仓库维护规范](AGENTS.md)
 
@@ -17,4 +17,16 @@ python3 -m http.server 8080 --bind 127.0.0.1 -d site
 
 访问 http://127.0.0.1:8080/atlasone-website/ 。根入口与旧文档链接指向推荐版。选择器保留同名页面、查询参数及锚点，缺页回目标首页。每版独立索引。开发版存放在 main，维护版从 branch-1.0 等已提交分支构建。
 
-推送源码、确认工作区干净后，用 `sh scripts/publish.sh` 发布全部版本。只更新开发版可用 `sh scripts/publish.sh main`，只更新维护版可用 `sh scripts/publish.sh 1.0`，其余版本复用远端 gh-pages 静态目录。清单变化必须全量发布。新增版本时，从相应产品手册基线创建分支，更新清单并同步主题。发布后验证旧链接、同页切换、移动布局及各版本搜索。如需回退，在 gh-pages 上用 git revert 撤销对应发布提交并推送。
+## 自动检查与发布
+
+本地使用 Node.js 22、Python 3.10+ 和 Google Chrome。执行 `npm ci`、`npm run build:versions`、`npm test`。浏览器无头运行，测试服务器只监听本机随机端口。检查站内链接、锚点、图片、中文搜索与版本隔离、历史地址、缺页回退和 390 / 768 / 1440 像素布局。外部网站可用性不在检查范围内。
+
+- 指向 main 或维护分支的 PR 运行 Manual checks。维护分支检查从 main 读取工具和清单，使用待合并的维护版文档。PR 没有部署权限。
+- main 推送触发 Publish manuals。维护分支推送先执行 Manual checks，通过后由 main 重新检出源码并发布。新维护分支应保留对应的 docs-check.yml。
+- 发布根据 gh-pages 中的 manual-revisions.json 比对来源提交。仅一版变化时复用其他版本。清单变更、多版变化或首次发布时完整构建。部署检查失败时保留线上版本。
+- 在 Actions → Publish manuals → Run workflow 选择 main，输入 all、main 或 1.0。命令行可用 `sh scripts/publish.sh 1.0`（需要登录 GitHub CLI）。部署成功后更新 gh-pages 静态快照。若仅镜像失败，重新运行失败的任务。回退时还原对应源码提交并重新发布。
+- Pages 来源使用 GitHub Actions，github-pages 环境仅允许 main 部署。PR 未通过时应由维护者拒绝合并。需要强制阻止合并时，在仓库分支规则中要求 check 通过。
+
+### 截图和敏感信息
+
+新增或替换截图前逐张检查，遮盖账号、主机名、内网地址、凭据和业务数据。确认后用 `shasum -a 256 图片路径` 计算摘要，将审核通过的 SHA-256 写入 main 的 scripts/reviewed-images.txt，每行一个。维护版添加截图时先合入摘要。摘要只能判断图片是否变化，不能识别图中文字。文本扫描拦截常见密钥格式和内网 IPv4，仍需人工审阅。
