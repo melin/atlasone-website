@@ -16,6 +16,9 @@ const sections = [
   ] },
   { text: '集群管理', items: [
     { text: '主机与角色', link: '/cluster/hosts' },
+    { text: '制品中心', link: '/cluster/artifacts' },
+    { text: '创建集群', link: '/cluster/create' },
+    { text: '添加与部署服务', link: '/cluster/services' },
     { text: '配置继承与生效', link: '/cluster/config' }
   ] },
   { text: '运维指南', items: [
