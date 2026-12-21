@@ -21,6 +21,14 @@ const sections = [
     { text: '添加与部署服务', link: '/cluster/services' },
     { text: '配置继承与生效', link: '/cluster/config' }
   ] },
+  { text: '组件运维', items: [
+    { text: 'HDFS 高可用与数据巡检', link: '/components/hdfs' },
+    { text: 'YARN 节点与调度巡检', link: '/components/yarn' },
+    { text: 'Hive 元数据与查询排障', link: '/components/hive' },
+    { text: 'Kyuubi 引擎与数据湖排障', link: '/components/kyuubi' },
+    { text: 'Kerberos 签票与副本恢复', link: '/components/kerberos' },
+    { text: 'Ranger 策略接入与撤权验证', link: '/components/ranger' }
+  ] },
   { text: '运维指南', items: [
     { text: 'YARN 队列与应用', link: '/operations/yarn' },
     { text: '任务与故障定位', link: '/operations/tasks' }
