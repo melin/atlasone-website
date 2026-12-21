@@ -6,6 +6,8 @@ on:
     workflows: [Manual checks]
     types: [completed]
     branches: ['branch-*']
+  repository_dispatch:
+    types: [freeze-manual]
   workflow_dispatch:
     inputs:
       version:
@@ -43,6 +45,7 @@ jobs:
       - run: npm ci
       - name: 组装各版本
         env:
+          FREEZE_TAG: ${{ github.event.client_payload.tag }}
           VERSION: ${{ inputs.version || 'auto' }}
         run: node scripts/release.mjs
       - run: npm test
@@ -50,8 +53,28 @@ jobs:
         with:
           path: site/atlasone-website
 
-  deploy:
+  freeze:
     needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: bundle
+      - run: |
+          mkdir "$RUNNER_TEMP/public"
+          tar -xf bundle/artifact.tar -C "$RUNNER_TEMP/public"
+          bash scripts/pin.sh "$RUNNER_TEMP/public/archive"
+
+  deploy:
+    needs: freeze
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
