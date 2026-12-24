@@ -49,8 +49,8 @@
 
 | 组件 | 版本 | 内置来源与限制 |
 | --- | --- | --- |
-| StarRocks | 4.1.7 | Ubuntu 24.04 AMD64，FE + BE 存算一体 |
-| Doris | 4.1.5 | Ubuntu 24.04 AMD64、ARM64，FE + BE 存算一体。官方 x64 包需要 AVX2 |
+| StarRocks | 4.1.8 | Ubuntu 24.04 AMD64，FE + BE 存算一体 |
+| Doris | 4.1.6 | Ubuntu 24.04 AMD64、ARM64，FE + BE 存算一体。官方 x64 包需要 AVX2 |
 | Elasticsearch | 9.5.6 | AMD64、ARM64 分包，自带 JDK 21。当前模板关闭内置安全功能，部署前规划网络隔离 |
 | RustFS | 1.1.0 | AMD64、ARM64 分包。多节点多盘至少四节点，Iceberg REST Catalog 为实验功能 |
 | DuckDB | 2.0.1 | 单机 Quack 服务。CLI、Quack 和 HTTPFS 扩展按同一架构和版本配套 |
