@@ -28,3 +28,5 @@
 - 控制面默认仓库为 `/opt/atlasone/artifacts-repo`。可通过 `ATLASONE_ARTIFACT_REPO_DIR` 更改。单包默认上限为 8 GiB，按字节设置 `ATLASONE_ARTIFACT_MAX_BYTES`。
 - 默认使用本地存储。开启 `atlasone.artifacts.s3.enabled` 后，导入和上传的制品写入对象存储。分发时本地缺包才按需下载到仓库目录，每台控制面都要预留缓存空间。
 - 离线现场提前准备匹配的安装包、驱动及系统软件源。拿到发行包后可直接[安装控制面](./console)。
+
+<!-- 手册核对 df8a4037a6ed：核对环境要求及预检条件。请完善正文或确认无影响后删除本提示。 -->
