@@ -52,7 +52,7 @@
 | StarRocks | 4.1.8 | Ubuntu 24.04 AMD64，FE + BE 存算一体 |
 | Doris | 4.1.6 | Ubuntu 24.04 AMD64、ARM64，FE + BE 存算一体。官方 x64 包需要 AVX2 |
 | Elasticsearch | 9.5.6 | AMD64、ARM64 分包，自带 JDK 21。当前模板关闭内置安全功能，部署前规划网络隔离 |
-| RustFS | 1.1.0 | AMD64、ARM64 分包。多节点多盘至少四节点，Iceberg REST Catalog 为实验功能 |
+| RustFS | 1.1.0 | AMD64、ARM64 分包。多节点多盘至少四节点，Iceberg REST Catalog 为实验功能。Pool 退役需控制面和协调主机支持容量门禁（Agent 1.18.216 起）。其他活动池实时可用空间合计须达到源池已用空间的 130%。容量不足、缺失或不一致时停止提交，检查各池状态后重试。 |
 | DuckDB | 2.0.1 | 单机 Quack 服务。CLI、Quack 和 HTTPFS 扩展按同一架构和版本配套 |
 
 ### StarRocks SQL 审计（开发版，待真机验收）
