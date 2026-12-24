@@ -74,3 +74,5 @@ systemctl status atlasone
 - 启动失败时用 `journalctl -u atlasone -f` 查看日志。依次检查 Java 路径、环境变量、数据库驱动及迁移权限。修正后用 `systemctl restart atlasone` 重试，避免删除迁移记录。
 - 需要开机启动时执行 `systemctl enable atlasone`。停止服务用 `systemctl stop atlasone`。
 - 前台调试时先停止 systemd 服务，在当前会话安全导出上述变量，再从安装目录运行 `bin/server.sh`。脚本启用 prod 配置，前台模式需自行加载变量。
+
+<!-- 手册核对 df8a4037a6ed：核对安装命令、外部配置和数据库初始化。请完善正文或确认无影响后删除本提示。 -->
