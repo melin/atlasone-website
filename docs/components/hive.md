@@ -33,3 +33,9 @@ SELECT COUNT(*) FROM demo.orders WHERE order_id > 0;
 在「配置中心」找到 Hive 的「切换引擎」。切换 MR 或 Tez 前记录原引擎，核对活动会话和维护窗口。使用 Tez 时确认制品、HDFS 运行包目录和访问权限。若只保存设置，运行中的 HS2 可能仍用原引擎。
 
 应用变更后在任务中心核对分发、配置下发及 HS2 重启步骤。重新建立会话并复跑同一测试查询，核对执行日志。失败时先确认哪些实例已切换，再通过同一入口恢复原引擎并复验。
+
+### MR 提交失败，提示无法写入 /tmp
+
+先核对 HiveServer2 实际加载的 `mapred-site.xml`。检查 `yarn.app.mapreduce.am.staging-dir` 是否指向已初始化的 HDFS 暂存目录，并核对作业用户能否在该目录创建自己的子目录。平台默认准备的路径为 `/user/mapred/staging`。只检查 ResourceManager 的配置无法确认提交端使用的路径。不要为解决提交失败而放宽整个 `/tmp` 的权限。
+
+若切回 Tez 后只有最后的 SQL 验收步骤连接失败，先确认 HiveServer2 已可建立新会话，再从失败步骤重试。查看应用终态时，分别记录 SQL 结果和历史服务可提供的 DAG 详情。
