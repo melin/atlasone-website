@@ -2,6 +2,8 @@
 
 当作业一直等待时，先确认 ResourceManager 实际看到了多少计算节点，再判断队列是否受限。操作队列前阅读[队列与应用管理](../operations/yarn)。
 
+开发版的[单点转高可用](./hdfs#单点转高可用)会联动已有 YARN 服务。转换前排空作业并停服，转换后核对两台 ResourceManager 的主备身份及 NodeManager 注册数量。该流程仍待隔离集群验收。
+
 ## 核对注册与容量
 
 1. 在「集群拓扑」筛选 YARN。高可用环境确认当前 Active ResourceManager，单实例环境确认唯一的 ResourceManager 可达。切换后重新获取运行快照。
