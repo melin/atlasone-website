@@ -15,7 +15,7 @@ Java 版本来自当前控制面进程。数据库和当前集群可帮助确认
 ## 升级前确定范围
 
 1. 核对当前和目标发行包、升级说明、Java 与数据库要求、数据库迁移及 Agent 兼容性。未确认跨版本路径时，先用隔离副本验证。参考[安装目录与环境变量](../installation/console)。
-2. 在「Agent 证书」记录内置版本、自动升级状态和落后主机。默认配置中 `ATLASONE_AGENT_AUTO_UPGRADE` 为 `true`，`ATLASONE_AGENT_UPGRADE_ROLLOUT_PERCENT` 为 `100`。现场以生效配置为准。
+2. 在「Agent 证书」记录内置版本、自动升级状态和落后主机。开发版默认配置中 `ATLASONE_AGENT_AUTO_UPGRADE` 为 `false`，`ATLASONE_AGENT_UPGRADE_ROLLOUT_PERCENT` 为 `100`。旧版可能默认开启。升级前检查系统配置的自定义开关和灰度比例，已保存的值在重启后仍优先于环境变量。开发版重启保护待真机验收。
 3. 若计划人工分批升级，先在[系统配置](./system-settings)关闭自动升级并确认生效。自定义值优先于部署配置。为避免清除覆盖后意外开启升级，在启动新版本前为所有控制面设置 `ATLASONE_AGENT_AUTO_UPGRADE=false`。核对各节点配置一致，不要等新版本已接收心跳才调整。
 4. 暂停新的部署与配置操作，确认没有未完成的高风险任务。完成[备份与恢复演练](./backup)，记录上一个可用版本与恢复点。
 
