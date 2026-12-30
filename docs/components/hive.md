@@ -39,3 +39,5 @@ SELECT COUNT(*) FROM demo.orders WHERE order_id > 0;
 先核对 HiveServer2 实际加载的 `mapred-site.xml`。检查 `yarn.app.mapreduce.am.staging-dir` 是否指向已初始化的 HDFS 暂存目录，并核对作业用户能否在该目录创建自己的子目录。平台默认准备的路径为 `/user/mapred/staging`。只检查 ResourceManager 的配置无法确认提交端使用的路径。不要为解决提交失败而放宽整个 `/tmp` 的权限。
 
 若切回 Tez 后只有最后的 SQL 验收步骤连接失败，先确认 HiveServer2 已可建立新会话，再从失败步骤重试。查看应用终态时，分别记录 SQL 结果和历史服务可提供的 DAG 详情。
+
+<!-- 手册核对 7c22494c6eec：核对元数据库和查询服务依赖。请完善正文或确认无影响后删除本提示。 -->
